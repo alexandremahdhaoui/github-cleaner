@@ -1,0 +1,23 @@
+[package]
+name = "ghc-app"
+description = "Adapters, drivers and the ghc binary for github-cleaner."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ghc-core = { path = "../core" }
+anyhow.workspace = true
+clap.workspace = true
+http.workspace = true
+jiff.workspace = true
+octocrab.workspace = true
+ratatui.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+
+[[bin]]
+name = "ghc"
+path = "src/bin/ghc.rs"
+test = false
