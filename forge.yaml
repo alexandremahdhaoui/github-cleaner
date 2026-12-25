@@ -22,30 +22,51 @@ build:
     engine: forge://generic-builder
     spec:
       command: cargo
-      args: ["fmt", "--all"]
+      args:
+        - "fmt"
+        - "--all"
 
   - name: ghc
     src: .
     engine: forge://generic-builder
     spec:
       command: cargo
-      args: ["build", "--release", "--bin", "ghc"]
+      args:
+        - "build"
+        - "--release"
+        - "--bin"
+        - "ghc"
 
 test:
+  - name: lint-license
+    runner: forge://license-lint
+
   - name: lint
     runner: forge://generic-test-runner
     spec:
       command: cargo
-      args: ["clippy", "--workspace", "--all-targets", "--", "-D", "warnings"]
+      args:
+        - "clippy"
+        - "--workspace"
+        - "--all-targets"
+        - "--"
+        - "-D"
+        - "warnings"
 
   - name: format-check
     runner: forge://generic-test-runner
     spec:
       command: cargo
-      args: ["fmt", "--all", "--", "--check"]
+      args:
+        - "fmt"
+        - "--all"
+        - "--"
+        - "--check"
 
   - name: unit
     runner: forge://generic-test-runner
     spec:
       command: cargo
-      args: ["test", "--workspace"]
+      args:
+        - "test"
+        - "--workspace"
